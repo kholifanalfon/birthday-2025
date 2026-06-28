@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="id">
+	<head>
+		<meta charset="UTF-8" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+		/>
+		<title>Happy Birthday Eka Wahyu N!! 🥳</title>
+
+		<meta
+			name="description"
+			content="Sebuah kejutan digital spesial untuk Eka Wahyu N dari AI Kholifan. Klik untuk membuka! 💌"
+		/>
+		<meta name="theme-color" content="#ff69b4" />
+
+		<!-- Open Graph / Facebook / WhatsApp -->
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content="Pink OS: Happy Birthday! 🎂" />
+		<meta
+			property="og:description"
+			content="Sebuah kejutan digital spesial untuk Eka Wahyu N dari AI Kholifan. Klik untuk membuka! 💌"
+		/>
+		<!-- Gambar Preview (Gambar Kado Lucu) -->
+		<meta
+			property="og:image"
+			content="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?q=80&w=1080&auto=format&fit=crop"
+		/>
+		<meta property="og:image:width" content="1080" />
+		<meta property="og:image:height" content="1080" />
+
+		<!-- Twitter -->
+		<meta property="twitter:card" content="summary_large_image" />
+		<meta property="twitter:title" content="Pink OS: Happy Birthday! 🎂" />
+		<meta
+			property="twitter:description"
+			content="Sebuah kejutan digital spesial untuk Eka Wahyu N dari AI Kholifan. Klik untuk membuka! 💌"
+		/>
+		<meta
+			property="twitter:image"
+			content="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?q=80&w=1080&auto=format&fit=crop"
+		/>
+
+		<!-- Favicon (Ikon Hati Pink) -->
+		<link
+			rel="icon"
+			type="image/png"
+			href="https://img.icons8.com/fluency/96/pink-heart.png"
+		/>
+		<link
+			rel="apple-touch-icon"
+			href="https://img.icons8.com/fluency/96/pink-heart.png"
+		/>
+
+		<script src="https://cdn.tailwindcss.com"></script>
+		<link
+			href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+			rel="stylesheet"
+		/>
+		<link
+			href="https://fonts.googleapis.com/css2?family=VT323&family=Caveat:wght@700&family=Bebas+Neue&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" href="css/style.css" />
+	</head>
+	<body>
+		<!-- LOADING SCREEN -->
+		<div id="loading-screen">
+			<div class="loading-icons-container">
+				<i class="fas fa-heart loading-icon"></i>
+				<i class="fas fa-star loading-icon"></i>
+				<i class="fas fa-gift loading-icon"></i>
+			</div>
+			<div class="loading-text">MEMUAT CINTA</div>
+		</div>
+
+		<!-- CONFETTI CANVAS -->
+		<canvas id="confetti"></canvas>
+
+		<!-- NOTIFICATION CONTAINER -->
+		<div id="notification-container"></div>
+
+		<!-- FULLSCREEN PHOTO MODAL -->
+		<div id="photo-modal" onclick="closePhoto()">
+			<div class="photo-frame" onclick="event.stopPropagation()">
+				<button
+					onclick="closePhoto()"
+					class="absolute -top-4 -right-4 bg-red-500 text-white rounded-full w-8 h-8 flex items-center justify-center border-2 border-white shadow-lg hover:bg-red-600 z-50 cursor-pointer transition transform hover:scale-110"
+				>
+					<i class="fas fa-times"></i>
+				</button>
+				<img id="fullscreen-img" src="" alt="Fullscreen Memory" />
+				<div class="photo-caption-fs" id="photo-caption">Sweet Memory 💖</div>
+
+				<!-- Decorations -->
+				<div
+					class="frame-sticker"
+					style="top: -15px; left: -15px; transform: rotate(-15deg)"
+				>
+					🎀
+				</div>
+				<div
+					class="frame-sticker"
+					style="bottom: 10px; right: 10px; transform: rotate(15deg)"
+				>
+					🌸
+				</div>
+				<div
+					class="frame-sticker"
+					style="
+						top: 50%;
+						right: -20px;
+						transform: rotate(10deg);
+						font-size: 2rem;
+					"
+				>
+					✨
+				</div>
+			</div>
+		</div>
+
+		<!-- 1. POWER BUTTON (Trigger) -->
+		<div id="power-button-container">
+			<div class="power-btn-wrapper">
+				<div class="power-btn-glow"></div>
+				<button class="power-btn" onclick="startSystem()">
+					<i class="fas fa-power-off"></i>
+				</button>
+			</div>
+			<p
+				class="text-pink-400 font-mono mt-6 animate-pulse tracking-widest text-sm"
+			>
+				SYSTEM STANDBY... START?
+			</p>
+		</div>
+
+		<!-- 2. BOOT SCREEN (The Journey) -->
+		<div id="boot-screen" style="display: none">
+			<div id="boot-text-container"></div>
+		</div>
+
+		<!-- 3. DESKTOP AREA -->
+		<div id="desktop">
+			<!-- WALLPAPER LAYER (POLAROIDS & QUOTES) -->
+			<div id="wallpaper-layer">
+				<!-- Stickers / Decorations -->
+				<div
+					class="sticker"
+					style="top: 10%; left: 10%; --rot: 15deg; color: #ff69b4"
+				>
+					💖
+				</div>
+				<div
+					class="sticker"
+					style="
+						top: 20%;
+						right: 20%;
+						--rot: -10deg;
+						color: #ff1493;
+						--delay: 1s;
+					"
+				>
+					✨
+				</div>
+				<div
+					class="sticker"
+					style="
+						bottom: 15%;
+						left: 35%;
+						--rot: 5deg;
+						color: #db2777;
+						--delay: 2s;
+					"
+				>
+					💋
+				</div>
+				<div
+					class="sticker"
+					style="
+						bottom: 40%;
+						right: 5%;
+						--rot: 20deg;
+						color: #f472b6;
+						--delay: 0.5s;
+					"
+				>
+					🌸
+				</div>
+				<div
+					class="sticker"
+					style="
+						top: 50%;
+						left: 5%;
+						--rot: -15deg;
+						color: #be185d;
+						font-size: 1.5rem;
+					"
+				>
+					🍓
+				</div>
+				<div
+					class="sticker"
+					style="
+						top: 5%;
+						right: 40%;
+						--rot: 10deg;
+						color: #fb7185;
+						--delay: 1.5s;
+					"
+				>
+					🎀
+				</div>
+
+				<!-- Polaroids -->
+				<div
+					class="polaroid-deco"
+					style="top: 5%; left: 20%; --rot: -6deg; width: 200px"
+				>
+					<div class="tape" style="--tape-rot: -3deg"></div>
+					<img
+						src="./images/image-13.jpeg"
+						class="polaroid-img"
+						style="height: 300px"
+						onclick="openPhoto('./images/image-13.jpeg', 'Dream Big ✨'); event.stopPropagation()"
+						ontouchend="openPhoto('./images/image-13.jpeg', 'Dream Big ✨'); event.stopPropagation()"
+					/>
+					<p class="polaroid-caption">Dream Big ✨</p>
+				</div>
+				<div class="polaroid-deco" style="bottom: 15%; right: 8%; --rot: 4deg">
+					<div class="tape" style="--tape-rot: 2deg"></div>
+					<img
+						src="./images/image-12.jpeg"
+						class="polaroid-img"
+						onclick="openPhoto('./images/image-12.jpeg', 'Stay Wild 🌸'); event.stopPropagation()"
+						ontouchend="openPhoto('./images/image-12.jpeg', 'Stay Wild 🌸'); event.stopPropagation()"
+					/>
+					<p class="polaroid-caption">Stay Wild 🌸</p>
+				</div>
+				<div class="polaroid-deco" style="top: 12%; right: 12%; --rot: 8deg">
+					<div class="tape" style="--tape-rot: 5deg"></div>
+					<img
+						src="./images/image-11.jpeg"
+						class="polaroid-img"
+						style="object-position: top"
+						onclick="openPhoto('./images/image-11.jpeg', 'You\'re Magic'); event.stopPropagation()"
+						ontouchend="openPhoto('./images/image-11.jpeg', 'You\'re Magic'); event.stopPropagation()"
+					/>
+					<p class="polaroid-caption">You're Magic</p>
+				</div>
+				<div class="polaroid-deco" style="bottom: 20%; left: 12%; --rot: -8deg">
+					<div class="tape" style="--tape-rot: -5deg"></div>
+					<img
+						src="./images/image-10.jpeg"
+						class="polaroid-img"
+						onclick="openPhoto('./images/image-10.jpeg', 'Keep Shining ☀️'); event.stopPropagation()"
+						ontouchend="openPhoto('./images/image-10.jpeg', 'Keep Shining ☀️'); event.stopPropagation()"
+					/>
+					<p class="polaroid-caption">Keep Shining ☀️</p>
+				</div>
+				<div
+					class="polaroid-deco hidden md:flex"
+					style="
+						top: 40%;
+						left: 55%;
+						transform: translateX(-50%) rotate(2deg);
+						--rot: 2deg;
+					"
+				>
+					<div class="tape" style="--tape-rot: 0deg"></div>
+					<img
+						src="./images/image-17.jpeg"
+						class="polaroid-img"
+						style="object-position: top"
+						onclick="openPhoto('./images/image-17.jpeg', 'Happy Day!'); event.stopPropagation()"
+						ontouchend="openPhoto('./images/image-17.jpeg', 'Happy Day!'); event.stopPropagation()"
+					/>
+					<p class="polaroid-caption">Happy Day!</p>
+				</div>
+				<div
+					class="polaroid-deco"
+					style="top: 60%; right: 30%; --rot: -12deg; width: 130px"
+				>
+					<div class="tape" style="--tape-rot: -10deg"></div>
+					<img
+						src="./images/image-15.jpeg"
+						class="polaroid-img"
+						style="height: 100px"
+						onclick="openPhoto('./images/image-15.jpeg', 'Love You!'); event.stopPropagation()"
+						ontouchend="openPhoto('./images/image-15.jpeg', 'Love You!'); event.stopPropagation()"
+					/>
+					<p class="polaroid-caption">Love You!</p>
+				</div>
+			</div>
+
+			<!-- Icons Container -->
+			<div class="desktop-icons-container">
+				<div class="desktop-icon" onclick="openWindow('win-music')">
+					<i class="fas fa-music text-purple-600"></i>
+					<span>Music Player</span>
+				</div>
+				<div class="desktop-icon" onclick="openWindow('win-notepad')">
+					<i class="fas fa-file-alt text-blue-500"></i>
+					<span>ReadMe.txt</span>
+				</div>
+				<div class="desktop-icon" onclick="openWindow('win-gallery')">
+					<i class="fas fa-images text-yellow-500"></i>
+					<span>Memories</span>
+				</div>
+				<div class="desktop-icon" onclick="triggerShutdown()">
+					<i class="fas fa-power-off text-red-600"></i>
+					<span>Shutdown</span>
+				</div>
+				<div
+					class="desktop-icon"
+					onclick="openWindow('win-gift')"
+					id="icon-gift"
+				>
+					<div class="tooltip-bubble animate-bounce" id="gift-hint">
+						Buka kado ini sekarang!
+					</div>
+					<i class="fas fa-gift text-red-500 animate-bounce"></i>
+					<span>Open Gift.exe</span>
+				</div>
+			</div>
+
+			<!-- WINDOW: MUSIC PLAYER -->
+			<div id="win-music" class="window win-border">
+				<div class="title-bar">
+					<div class="flex items-center gap-2 pointer-events-none">
+						<i class="fas fa-bolt text-yellow-400"></i> PINK-AMP
+					</div>
+					<div class="flex gap-1">
+						<button
+							class="win-btn"
+							ontouchend="minimizeWindow('win-music', event)"
+							onclick="minimizeWindow('win-music')"
+						>
+							_
+						</button>
+						<!-- Tombol Maximize -->
+						<button
+							class="win-btn"
+							ontouchend="toggleMaximize('win-music', event)"
+							onclick="toggleMaximize('win-music')"
+						>
+							<i class="fas fa-expand text-[10px]"></i>
+						</button>
+						<button
+							class="win-btn"
+							ontouchend="closeWindow('win-music', event)"
+							onclick="closeWindow('win-music')"
+						>
+							X
+						</button>
+					</div>
+				</div>
+				<div class="p-3 font-mono flex flex-col h-full">
+					<div
+						class="bg-black border border-gray-600 p-2 mb-2 text-green-400 text-xs"
+					>
+						<div class="marquee-container">
+							<span class="marquee-text" id="music-title"
+								>NOW PLAYING: Happy Birthday - Fun Mix</span
+							>
+						</div>
+						<div class="flex justify-between mt-1">
+							<span id="music-timer">00:00</span>
+							<span>kbps: 320</span>
+						</div>
+					</div>
+					<!-- Visualizer Mock - ANIMATED -->
+					<div
+						class="flex gap-1 h-8 mb-2 items-end justify-center"
+						id="music-viz"
+					>
+						<!-- Bars added by JS with random delays -->
+						<div class="viz-bar" style="animation-duration: 0.4s"></div>
+						<div
+							class="viz-bar"
+							style="animation-duration: 0.5s; animation-delay: 0.1s"
+						></div>
+						<div
+							class="viz-bar"
+							style="animation-duration: 0.3s; animation-delay: 0.2s"
+						></div>
+						<div
+							class="viz-bar"
+							style="animation-duration: 0.6s; animation-delay: 0.05s"
+						></div>
+						<div
+							class="viz-bar"
+							style="animation-duration: 0.4s; animation-delay: 0.3s"
+						></div>
+						<div
+							class="viz-bar"
+							style="animation-duration: 0.5s; animation-delay: 0.15s"
+						></div>
+						<div
+							class="viz-bar"
+							style="animation-duration: 0.35s; animation-delay: 0.25s"
+						></div>
+						<div
+							class="viz-bar"
+							style="animation-duration: 0.55s; animation-delay: 0.1s"
+						></div>
+					</div>
+					<div class="player-bar">
+						<div class="player-progress" id="music-progress"></div>
+					</div>
+					<div class="flex justify-between mt-2">
+						<button
+							class="win-border bg-gray-300 text-black px-2 text-xs font-bold"
+							onclick="prevTrack()"
+							ontouchend="prevTrack()"
+						>
+							<i class="fas fa-backward"></i>
+						</button>
+						<button
+							class="win-border bg-gray-300 text-black px-2 text-xs font-bold"
+							onclick="togglePlay()"
+							ontouchend="togglePlay()"
+						>
+							<i class="fas fa-play" id="play-icon"></i>
+						</button>
+						<button
+							class="win-border bg-gray-300 text-black px-2 text-xs font-bold"
+							onclick="nextTrack()"
+							ontouchend="nextTrack()"
+						>
+							<i class="fas fa-forward"></i>
+						</button>
+					</div>
+				</div>
+				<div class="resize-handle"></div>
+			</div>
+
+			<!-- WINDOW: NOTEPAD -->
+			<div id="win-notepad" class="window win-border" style="height: 350px">
+				<div class="title-bar">
+					<div class="flex items-center gap-2 pointer-events-none">
+						<i class="fas fa-file-alt"></i> ReadMe.txt
+					</div>
+					<div class="flex gap-1">
+						<button
+							class="win-btn"
+							ontouchend="minimizeWindow('win-notepad', event)"
+							onclick="minimizeWindow('win-notepad')"
+						>
+							_
+						</button>
+						<!-- Tombol Maximize -->
+						<button
+							class="win-btn"
+							ontouchend="toggleMaximize('win-notepad', event)"
+							onclick="toggleMaximize('win-notepad')"
+						>
+							<i class="fas fa-expand text-[10px]"></i>
+						</button>
+						<button
+							class="win-btn"
+							ontouchend="closeWindow('win-notepad', event)"
+							onclick="closeWindow('win-notepad')"
+						>
+							X
+						</button>
+					</div>
+				</div>
+				<div
+					class="win-border-in p-2 h-full bg-white font-mono text-sm overflow-y-auto"
+					style="min-height: 200px"
+				>
+					<p>Subject: Happy Birthday!</p>
+					<br />
+					<p>Hai cangtiippp,</p>
+					<p>
+						Kalau kamu baca ini, berarti sistem sudah berhasil jalankan di
+						hatimu, hehe.
+					</p>
+					<br />
+					<p>Selamat ulang tahun, cangtiippp! 🥰🥳</p>
+					<p>
+						Semoga panjang umur, sehat selalu, rezekinya makin banyak dan semua
+						harapannya dapat segera terwujud. Aamiin 🤲🏻
+					</p>
+					<br />
+					<p>
+						Doa.in aku banyak rejeki juga ya, biar kita bisa segera membangun
+						bahtera rumah tangga
+					</p>
+					<br />
+					<p>Jangan lupa cek aplikasi 'Memories' dan buka 'Gift.exe' ya.</p>
+					<br />
+					<p>Love,</p>
+					<p>Mimin Hatimu</p>
+				</div>
+				<div class="resize-handle"></div>
+			</div>
+
+			<!-- WINDOW: GALLERY -->
+			<div id="win-gallery" class="window win-border" style="height: 350px">
+				<div class="title-bar">
+					<div class="flex items-center gap-2 pointer-events-none">
+						<i class="fas fa-images"></i> Memories
+					</div>
+					<div class="flex gap-1">
+						<button
+							class="win-btn"
+							ontouchend="minimizeWindow('win-gallery', event)"
+							onclick="minimizeWindow('win-gallery')"
+						>
+							_
+						</button>
+						<!-- Tombol Maximize -->
+						<button
+							class="win-btn"
+							ontouchend="toggleMaximize('win-gallery', event)"
+							onclick="toggleMaximize('win-gallery')"
+						>
+							<i class="fas fa-expand text-[10px]"></i>
+						</button>
+						<button
+							class="win-btn"
+							ontouchend="closeWindow('win-gallery', event)"
+							onclick="closeWindow('win-gallery')"
+						>
+							X
+						</button>
+					</div>
+				</div>
+				<div
+					class="win-border-in p-2 bg-white flex flex-col h-full overflow-hidden"
+				>
+					<div class="grid grid-cols-3 gap-2 overflow-y-auto p-1 flex-1">
+						<div
+							class="gallery-item aspect-square bg-pink-100 flex items-center justify-center text-pink-300 border border-gray-200 cursor-pointer hover:opacity-80 transition"
+							data-src="./images/image-1.jpeg"
+							data-caption="Cute Moments"
+						>
+							<img
+								src="./images/image-1.jpeg"
+								class="w-full h-full object-cover"
+							/>
+						</div>
+						<div
+							class="gallery-item aspect-square bg-pink-100 flex items-center justify-center text-pink-300 border border-gray-200 cursor-pointer hover:opacity-80 transition"
+							data-src="./images/image-2.jpeg"
+							data-caption="Cute Moments"
+						>
+							<img
+								src="./images/image-2.jpeg"
+								class="w-full h-full object-cover"
+							/>
+						</div>
+						<div
+							class="gallery-item aspect-square bg-pink-100 flex items-center justify-center text-pink-300 border border-gray-200 cursor-pointer hover:opacity-80 transition"
+							data-src="./images/image-3.jpeg"
+							data-caption="Cute Moments"
+						>
+							<img
+								src="./images/image-3.jpeg"
+								class="w-full h-full object-cover"
+							/>
+						</div>
+						<div
+							class="gallery-item aspect-square bg-pink-100 flex items-center justify-center text-pink-300 border border-gray-200 cursor-pointer hover:opacity-80 transition"
+							data-src="./images/image-4.jpeg"
+							data-caption="Cute Moments"
+						>
+							<img
+								src="./images/image-4.jpeg"
+								class="w-full h-full object-cover"
+							/>
+						</div>
+						<div
+							class="gallery-item aspect-square bg-pink-100 flex items-center justify-center text-pink-300 border border-gray-200 cursor-pointer hover:opacity-80 transition"
+							data-src="./images/image-5.jpeg"
+							data-caption="Cute Moments"
+						>
+							<img
+								src="./images/image-5.jpeg"
+								class="w-full h-full object-cover"
+							/>
+						</div>
+						<div
+							class="gallery-item aspect-square bg-pink-100 flex items-center justify-center text-pink-300 border border-gray-200 cursor-pointer hover:opacity-80 transition"
+							data-src="./images/image-6.jpeg"
+							data-caption="Cute Moments"
+						>
+							<img
+								src="./images/image-6.jpeg"
+								class="w-full h-full object-cover"
+							/>
+						</div>
+						<div
+							class="gallery-item aspect-square bg-pink-100 flex items-center justify-center text-pink-300 border border-gray-200 cursor-pointer hover:opacity-80 transition"
+							data-src="./images/image-7.jpeg"
+							data-caption="Cute Moments"
+						>
+							<img
+								src="./images/image-7.jpeg"
+								class="w-full h-full object-cover"
+							/>
+						</div>
+						<div
+							class="gallery-item aspect-square bg-pink-100 flex items-center justify-center text-pink-300 border border-gray-200 cursor-pointer hover:opacity-80 transition"
+							data-src="./images/image-8.jpeg"
+							data-caption="Cute Moments"
+						>
+							<img
+								src="./images/image-8.jpeg"
+								class="w-full h-full object-cover"
+							/>
+						</div>
+						<div
+							class="gallery-item aspect-square bg-pink-100 flex items-center justify-center text-pink-300 border border-gray-200 cursor-pointer hover:opacity-80 transition"
+							data-src="./images/image-9.jpeg"
+							data-caption="Cute Moments"
+						>
+							<img
+								src="./images/image-9.jpeg"
+								class="w-full h-full object-cover"
+							/>
+						</div>
+						<div
+							class="gallery-item aspect-square bg-pink-100 flex items-center justify-center text-pink-300 border border-gray-200 cursor-pointer hover:opacity-80 transition"
+							data-src="./images/image-10.jpeg"
+							data-caption="Cute Moments"
+						>
+							<img
+								src="./images/image-10.jpeg"
+								class="w-full h-full object-cover"
+							/>
+						</div>
+						<div
+							class="gallery-item aspect-square bg-pink-100 flex items-center justify-center text-pink-300 border border-gray-200 cursor-pointer hover:opacity-80 transition"
+							data-src="./images/image-11.jpeg"
+							data-caption="Cute Moments"
+						>
+							<img
+								src="./images/image-11.jpeg"
+								class="w-full h-full object-cover"
+							/>
+						</div>
+						<div
+							class="gallery-item aspect-square bg-pink-100 flex items-center justify-center text-pink-300 border border-gray-200 cursor-pointer hover:opacity-80 transition"
+							data-src="./images/image-12.jpeg"
+							data-caption="Cute Moments"
+						>
+							<img
+								src="./images/image-12.jpeg"
+								class="w-full h-full object-cover"
+							/>
+						</div>
+						<div
+							class="gallery-item aspect-square bg-pink-100 flex items-center justify-center text-pink-300 border border-gray-200 cursor-pointer hover:opacity-80 transition"
+							data-src="./images/image-13.jpeg"
+							data-caption="Cute Moments"
+						>
+							<img
+								src="./images/image-13.jpeg"
+								class="w-full h-full object-cover"
+							/>
+						</div>
+						<div
+							class="gallery-item aspect-square bg-pink-100 flex items-center justify-center text-pink-300 border border-gray-200 cursor-pointer hover:opacity-80 transition"
+							data-src="./images/image-14.jpeg"
+							data-caption="Cute Moments"
+						>
+							<img
+								src="./images/image-14.jpeg"
+								class="w-full h-full object-cover"
+							/>
+						</div>
+						<div
+							class="gallery-item aspect-square bg-pink-100 flex items-center justify-center text-pink-300 border border-gray-200 cursor-pointer hover:opacity-80 transition"
+							data-src="./images/image-15.jpeg"
+							data-caption="Cute Moments"
+						>
+							<img
+								src="./images/image-15.jpeg"
+								class="w-full h-full object-cover"
+							/>
+						</div>
+						<div
+							class="gallery-item aspect-square bg-pink-100 flex items-center justify-center text-pink-300 border border-gray-200 cursor-pointer hover:opacity-80 transition"
+							data-src="./images/image-16.jpeg"
+							data-caption="Cute Moments"
+						>
+							<img
+								src="./images/image-16.jpeg"
+								class="w-full h-full object-cover"
+							/>
+						</div>
+						<div
+							class="gallery-item aspect-square bg-pink-100 flex items-center justify-center text-pink-300 border border-gray-200 cursor-pointer hover:opacity-80 transition"
+							data-src="./images/image-17.jpeg"
+							data-caption="Cute Moments"
+						>
+							<img
+								src="./images/image-17.jpeg"
+								class="w-full h-full object-cover"
+							/>
+						</div>
+						<div
+							class="aspect-square bg-pink-100 flex items-center justify-center text-pink-300 border border-gray-200"
+						>
+							<i class="fas fa-heart text-4xl"></i>
+						</div>
+					</div>
+					<div class="text-xs text-gray-500 mt-1 border-t pt-1">
+						5 photos, 1 heart
+					</div>
+				</div>
+				<div class="resize-handle"></div>
+			</div>
+
+			<!-- WINDOW: GIFT -->
+			<div id="win-gift" class="window win-border">
+				<div class="title-bar">
+					<div class="flex items-center gap-2 pointer-events-none">
+						<i class="fas fa-gift"></i> Gift.exe
+					</div>
+					<div class="flex gap-1">
+						<!-- Gift biasanya kecil, tapi kita tambahkan max/resize juga -->
+						<button
+							class="win-btn"
+							onclick="minimizeWindow('win-gift')"
+							ontouchend="minimizeWindow('win-gift', event)"
+						>
+							_
+						</button>
+						<button
+							class="win-btn"
+							onclick="toggleMaximize('win-gift')"
+							ontouchend="toggleMaximize('win-gift', event)"
+						>
+							<i class="fas fa-expand text-[10px]"></i>
+						</button>
+						<button
+							class="win-btn"
+							onclick="closeWindow('win-gift')"
+							ontouchend="closeWindow('win-gift',event)"
+						>
+							X
+						</button>
+					</div>
+				</div>
+				<div
+					id="gift-content"
+					class="p-6 flex flex-col items-center text-center h-full justify-center"
+				>
+					<!-- Initial State -->
+					<div id="gift-closed">
+						<i
+							id="gift-icon"
+							class="fas fa-birthday-cake text-6xl text-pink-500 mb-4 cursor-pointer"
+						></i>
+						<h2 class="font-bold text-lg mb-2">Surprise Unlocked!</h2>
+						<div class="bg-white border border-gray-400 p-3 w-full mb-4">
+							<p class="font-mono text-gray-500">???</p>
+						</div>
+						<button
+							class="win-border px-4 py-2 font-bold active:translate-y-1 bg-pink-500 text-white border-white"
+							onclick="claimGiftAction(this); event.stopPropagation()"
+							ontouchend="claimGiftAction(this); event.stopPropagation()"
+						>
+							KLAIM SEKARANG
+						</button>
+					</div>
+
+					<!-- Opened State (Hidden) -->
+					<div id="gift-opened" class="hidden animate-bounce">
+						<i class="fas fa-ticket-alt text-6xl text-green-500 mb-2"></i>
+						<h2 class="font-bold text-xl mb-2 text-pink-600">
+							BERHASIL DIKLAIM!
+						</h2>
+						<div
+							class="bg-yellow-100 border-2 border-dashed border-orange-400 p-3 w-full mb-4 rounded transform -rotate-2"
+						>
+							<p class="font-mono font-bold text-lg">VOUCHER MAKAN</p>
+							<p class="text-xs text-gray-600">Kode: BDAY-SAYANG</p>
+						</div>
+						<p class="text-xs text-gray-500">Tunjukkan ini ke aku ya! ❤️</p>
+					</div>
+				</div>
+				<div class="resize-handle"></div>
+			</div>
+
+			<!-- SHUTDOWN MODAL -->
+			<div id="shutdown-modal" class="modal">
+				<div class="modal-content win-border p-4">
+					<div class="title-bar mb-2">
+						<div class="flex items-center gap-2">System Error</div>
+						<button
+							class="win-btn"
+							onclick="document.getElementById('shutdown-modal').style.display='none'"
+						>
+							X
+						</button>
+					</div>
+					<div class="flex items-center gap-4 py-4 px-2">
+						<i class="fas fa-exclamation-triangle text-yellow-500 text-4xl"></i>
+						<div class="text-left">
+							<p class="font-bold text-sm mb-1">Cannot Shutdown!</p>
+							<p class="text-xs">
+								Ups, PELANGGARAN! Tidak boleh shutdown, ya! 😛
+							</p>
+							<p class="text-[10px] text-gray-500 mt-2">
+								Error Code: LOVE-4EVER
+							</p>
+						</div>
+					</div>
+					<button
+						class="win-border px-6 py-1 mt-2 text-sm"
+						onclick="document.getElementById('shutdown-modal').style.display='none'"
+					>
+						OK
+					</button>
+				</div>
+			</div>
+
+			<!-- TASKBAR -->
+			<div class="taskbar">
+				<button
+					id="start-btn"
+					class="start-btn start-btn-pink"
+					onclick="toggleStartMenu()"
+				>
+					<i class="fab fa-windows"></i> Start
+				</button>
+				<div class="border-l border-white mx-2 h-6 opacity-50"></div>
+
+				<!-- DYNAMIC TASKBAR ITEMS CONTAINER -->
+				<div id="taskbar-items" class="flex gap-1 mx-2 flex-1 overflow-hidden">
+					<!-- Items will be added here by JS -->
+				</div>
+
+				<div class="win-border-in bg-pink-100 px-2 py-1 text-xs" id="clock">
+					12:00 PM
+				</div>
+			</div>
+
+			<!-- START MENU -->
+			<div id="start-menu" class="start-menu win-border">
+				<div class="flex">
+					<div class="start-sidebar text-sm">PINK OS</div>
+					<div class="flex-1 bg-pink-50 text-sm">
+						<div
+							class="menu-item"
+							onclick="openWindow('win-notepad'); toggleStartMenu()"
+						>
+							<i
+								class="fas fa-envelope-open-text w-6 text-center text-blue-600"
+							></i>
+							Surat Cinta
+						</div>
+						<div
+							class="menu-item"
+							onclick="openWindow('win-gallery'); toggleStartMenu()"
+						>
+							<i class="fas fa-images w-6 text-center text-yellow-600"></i>
+							Galeri Foto
+						</div>
+						<div
+							class="menu-item"
+							onclick="openWindow('win-gift'); toggleStartMenu()"
+						>
+							<i class="fas fa-gift w-6 text-center text-red-600"></i> Buka Kado
+						</div>
+						<div class="border-t border-gray-400 my-1 mx-2"></div>
+						<div
+							class="menu-item"
+							onclick="triggerShutdown(); toggleStartMenu()"
+						>
+							<i class="fas fa-power-off w-6 text-center text-red-600"></i>
+							Shutdown
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- AUDIO ELEMENT -->
+		<audio id="bg-audio" loop>
+			<!-- Ganti src dengan lagu favoritnya atau lagu ultah -->
+			<source src="./audio/birthday.mp3" type="audio/mpeg" />
+		</audio>
+
+		<!-- SFX Success -->
+		<audio id="sfx-success">
+			<source
+				src="https://assets.mixkit.co/sfx/preview/mixkit-magical-coin-win-1936.mp3"
+				type="audio/mpeg"
+			/>
+		</audio>
+
+		<script src="js/script.js" defer></script>
+	</body>
+</html>
